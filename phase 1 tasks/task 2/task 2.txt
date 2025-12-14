@@ -1,0 +1,15 @@
+2) Upgrade BIOS & CIMC firmware from GUI
+
+
+open the kvm 
+virtual media 
+activate vertuial media 
+map cd/dvd
+select the maped image that we download it from the cisco software downloads end with .ios since it's huu
+boot the server if its off or power cycle if its power on 
+
+server name :Delnorte1
+
+Plumas 1	C220 M5
+
+Lajolla Beach	CIMC 4.3

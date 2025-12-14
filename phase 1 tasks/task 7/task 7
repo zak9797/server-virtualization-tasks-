@@ -1,0 +1,711 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Users\zsalah> ssh ucs-AMMSV\zsalah@10.238.78.8
+Cisco UCS 6200 Series Fabric Interconnect
+(ucs-AMMSV\zsalah@10.238.78.8) Password:
+Cisco Nexus Operating System (NX-OS) Software
+TAC support: http://www.cisco.com/tac
+Copyright (c) 2009, Cisco Systems, Inc. All rights reserved.
+The copyrights to certain works contained in this software are
+owned by other third parties and used and distributed under
+license. Certain components of this software are licensed under
+the GNU General Public License (GPL) version 2.0 or the GNU
+Lesser General Public License (LGPL) Version 2.1. A copy of each
+such license is available at
+http://www.opensource.org/licenses/gpl-2.0.php and
+http://www.opensource.org/licenses/lgpl-2.1.php
+
+AMMAN-SV-A# con
+connect    container
+
+AMMAN-SV-A# connect local-mgmt
+Cisco Nexus Operating System (NX-OS) Software
+TAC support: http://www.cisco.com/tac
+Copyright (c) 2009, Cisco Systems, Inc. All rights reserved.
+The copyrights to certain works contained in this software are
+owned by other third parties and used and distributed under
+license. Certain components of this software are licensed under
+the GNU General Public License (GPL) version 2.0 or the GNU
+Lesser General Public License (LGPL) Version 2.1. A copy of each
+such license is available at
+http://www.opensource.org/licenses/gpl-2.0.php and
+http://www.opensource.org/licenses/lgpl-2.1.php
+
+AMMAN-SV-A(local-mgmt)# con
+connect    container
+
+AMMAN-SV-A(local-mgmt)# connect iom 1
+Attaching to FEX 1 ...
+To exit type 'exit', to abort type '$.'
+Bad terminal type: "dumb". Will assume vt100.
+fex-1# show p
+platform    process     processes
+fex-1# show platform software
+cmcctrl     ethpc       fwmctrl     qosctrl     redwood     satctrl     vic_proxy   woodside
+fex-1# show platform software cmcctrl thermal status
+magic:                0x486f7404        # OK
+valid:                1
+pid:                1577
+interval:        15                # seconds
+write_ts:        1765721160        # Sun Dec 14 09:06:00 2025
+stale_ts:        1765721182        # Sun Dec 14 09:06:22 2025 OK
+now:                1765721168        # Sun Dec 14 09:06:08 2025
+status:                2                # PASSIVE
+policy_state:        1                # COOL
+fan_policy:        2                # BALANCED
+xreading:        1                # DEVELOPER_MODE: FALSE
+hwconf_valid:        1
+maxfans:                8
+fan[1].fault/read/req:        4/0/50        # FAULT
+fan[2].fault/read/req:        4/0/50        # FAULT
+fan[3].fault/read/req:        4/0/50        # FAULT
+fan[4].fault/read/req:        4/0/50        # FAULT
+fan[5].fault/read/req:        4/0/50        # FAULT
+fan[6].fault/read/req:        4/0/50        # FAULT
+fan[7].fault/read/req:        4/0/50        # FAULT
+fan[8].fault/read/req:        4/0/50        # FAULT
+nblades:        8
+blade[1].present/policy_state:        1/1        # ABSENT/COOL
+blade[2].present/policy_state:        1/1        # ABSENT/COOL
+blade[3].present/policy_state:        2/1        # PRESENT/COOL
+blade[4].present/policy_state:        1/1        # ABSENT/COOL
+blade[5].present/policy_state:        2/1        # PRESENT/COOL
+blade[6].present/policy_state:        1/1        # ABSENT/COOL
+blade[7].present/policy_state:        1/1        # ABSENT/COOL
+blade[8].present/policy_state:        2/1        # PRESENT/COOL
+IOM.RWTEMPB: 35
+IOM_THERM: 1        # COOL
+PEER_STATUS:                1                # ACTIVE
+PEER_IOM_THERM: 1        # COOL
+CAUSES.Local.counts: COOL=10
+CAUSES.Local.causes, first 8 reported:
+        1(b1),7(absent),1(not_applicable),0,"b1"
+        2(b2),7(absent),1(not_applicable),0,"b2"
+        3(b3),1(reading),2(sensor_id),23,"TEMP_SENS_REAR"
+        4(b4),7(absent),1(not_applicable),0,"b4"
+        5(b5),1(reading),2(sensor_id),44,"P3_TEMP_SENS"
+        6(b6),7(absent),1(not_applicable),0,"b6"
+        7(b7),7(absent),1(not_applicable),0,"b7"
+        8(b8),1(reading),2(sensor_id),34,"TEMP_SENS_REAR"
+CAUSES.Peer.counts: COOL=7
+CAUSES.Peer.causes, first 7 reported:
+        1(b1),7(absent),1(not_applicable),0,"b1"
+        2(b2),7(absent),1(not_applicable),0,"b2"
+        4(b4),7(absent),1(not_applicable),0,"b4"
+        6(b6),7(absent),1(not_applicable),0,"b6"
+        7(b7),7(absent),1(not_applicable),0,"b7"
+        10(i2),12(iom_redwood),1(not_applicable),0,"REDWOOD_TEMP_B"
+        9(i1),13(peer_therm_status),1(not_applicable),0,"PEER_IOM_THERM"
+fex-1#
+fex-1#
+fex-1# show platform software cmcctrl showi2c
+# I2C Bus Statistics Sun Dec 14 09:06:45 EST 2025
+# I2C Bus 1
+busn=0 nseg=2
+segment 0 local
+segment 1 extended
+        wait_gt_deadline 10258
+error_pca9541_per_device:
+# I2C Bus 2
+busn=1 nseg=5
+segment 0 local
+segment 1 chassis
+        norxack 513
+        wait_gt_deadline 2327
+segment 2 blade
+segment 3 fan
+segment 4 psu
+gilroy.counter.reserved 4059438
+gilroy.counter.released 4059438
+gilroy.counter.status_chassis_off 4271208
+error_pca9541_per_device:
+
+# I2C Device Statistics
+iom.fru={SUCCESS=12}
+iom.rtc={SUCCESS=12}
+NAME=iom.woodside
+No such path /sys/devices/platform/fsl-i2c.1/i2c-0/0-0048
+NAME=iom.dcdc0
+        detach_state driver iout iout_cal_offset iout_oc_fault_limit mfr_date mfr_id mfr_location mfr_model mfr_revision mfr_serial name ot_fault_limit ot_warn_limit temperature1 temperature2 vin vin_ov_fault_limit vin_uv_fault_limit vout vout_mode vout_n vout_ov_fault_limit vout_uv_fault_limit
+--More-- sysctl: error: permission denied on key 'net.ipv4.route.flush'
+sysctl: error: permission denied on key 'kernel.cad_pid'
+NAME=iom.dcdc1
+--More-- sysctl: error: permission denied on key 'kernel.cap-bound'
+        detach_state driver iout iout_cal_offset iout_oc_fault_limit mfr_date mfr_id mfr_location mfr_model mfr_revision mfr_serial name ot_fault_limit ot_warn_limit temperature1 temperature2 vin vin_ov_fault_limit vin_uv_fault_limit vout vout_mode vout_n vout_ov_fault_limit vout_uv_fault_limit
+iom.gpio0={SUCCESS=1240594}
+iom.gpio1={SUCCESS=1240594}
+iom.gpio2={SUCCESS=1240594}
+iom.gpio3={SUCCESS=2481254}
+iom.temp.inlet1={SUCCESS=4961995}
+iom.temp.inlet2={SUCCESS=4961995}
+iom.temp.woodside={SUCCESS=4341746}
+c.fru={SUCCESS=1}
+c.seeprom={SUCCESS=9236}
+f.fm0.fru={SUCCESS=1}
+f.fm1.fru={SUCCESS=1}
+f.fm2.fru={SUCCESS=1}
+f.fm3.fru={SUCCESS=1}
+f.fm4.fru={SUCCESS=1}
+f.fm5.fru={SUCCESS=1}
+f.fm6.fru={SUCCESS=1}
+f.fm7.fru={SUCCESS=1}
+p.psu0.fru={SUCCESS=1}
+p.psu0.psmi={SUCCESS=4}
+p.psu1.fru={SUCCESS=1}
+p.psu2.fru={SUCCESS=1}
+p.psu2.psmi={SUCCESS=4}
+p.psu3.fru={SUCCESS=1}
+c.gpio0={ENXIO=8}
+c.gpio1={ENXIO=8}
+c.gpio2={ENXIO=8}
+c.gpio3={ENXIO=8}
+# I2C Driver sysctl entries
+dev.i2c.disconnect_retry = 3
+dev.i2c.post_trigger = 64
+dev.i2c.norxack_blink = 5
+dev.i2c.norxack_blink = 5
+dev.i2c.fixup_blink = 0
+dev.i2c.pca9541-workaround = 16
+dev.i2c.wait_deadline = 30
+dev.i2c.chassis_reservation.demand = 0
+dev.i2c.chassis_reservation.lock_state = 2
+dev.i2c.chassis_reservation.auto_release = 1
+dev.i2c.chassis_reservation.on_demand = 0
+dev.i2c.chassis_reservation.pause_gilroy_thread = 0
+dev.i2c.chassis_reservation.min_notheld_ms = 150
+dev.i2c.chassis_reservation.wait_extra_ms = 3000
+dev.i2c.chassis_reservation.grace_ms = 750
+dev.i2c.chassis_reservation.hold_ms = 1500
+dev.i2c.chassis_reservation.wait_ms = 4500
+dev.i2c.gilroy-debug-level = 3
+dev.i2c.debug-level = 1
+dev.i2c.pca9541-businit = 1
+dev.i2c.pca9541-delay = 250
+dev.i2c.bus2.write-cdelay = 100
+dev.i2c.bus2.write-delay = 100
+dev.i2c.bus1.write-cdelay = 30
+dev.i2c.bus1.write-delay = 30
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1#
+fex-1# show platform software cmcctrl ohms all
+/var/cmc/log/cmc_ohms_errors
+Error  Count   Description
+/var/cmc/log/cmc_ohms_status
+0x00000000
+/var/cmc/log/peer_cmc_ohms_status
+0x00000000
+/var/cmc/log/platform_ohms
+2025-12-13T10:23:38.334519+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:26:54.290851+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T10:27:59.648443+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T10:29:09.371529+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:32:20.367326+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T10:33:25.607838+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T10:34:39.419415+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:37:47.774240+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T10:38:53.090388+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T10:40:09.462825+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:43:16.195180+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T10:44:22.877319+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T10:45:39.811651+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:48:46.463724+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T10:49:51.744753+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T10:51:09.814096+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:54:13.175809+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T10:55:20.146033+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T10:56:39.816776+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T10:59:41.207576+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:00:46.491706+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:02:09.819379+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:05:09.925084+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:06:10.157740+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:07:10.157783+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:10:36.895660+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:11:40.159921+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:12:40.160382+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:16:08.297150+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:17:10.162541+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:18:10.555554+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:21:35.942131+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:22:40.557171+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:23:40.557650+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:27:04.150645+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:28:10.645813+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:29:10.646278+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:32:31.928532+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:33:37.273070+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:34:40.650125+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:37:59.151324+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:39:04.436803+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:40:10.929856+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:43:26.470760+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:44:31.693981+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:45:40.932666+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:48:58.207433+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:50:03.691394+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:51:10.992943+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:54:24.690479+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T11:55:30.384894+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T11:56:40.995473+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T11:59:53.854897+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:01:00.765073+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:02:11.378240+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:05:23.020226+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:06:28.265974+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:07:41.544898+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:10:52.581249+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:11:57.855710+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:13:11.594295+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:16:19.983079+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:17:25.299695+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:18:41.679864+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:21:51.769484+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:22:58.826069+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:24:11.681824+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:27:19.357903+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:28:26.522618+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:29:41.941206+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:32:48.788069+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:33:54.155332+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:35:11.943593+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:38:17.119205+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:39:22.384592+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:40:42.276633+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:43:44.869020+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:44:50.298779+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:46:12.372420+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:49:11.662020+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:50:12.374194+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:51:12.438964+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T12:54:40.790416+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T12:55:42.440712+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T12:56:42.441071+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:00:09.366637+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:01:12.443135+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:02:12.776064+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:05:39.236007+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:06:42.777444+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:07:42.808908+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:11:07.942502+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:12:12.811132+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:13:12.811351+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:16:35.673377+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:17:40.878476+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:18:42.813796+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:22:06.489988+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:23:11.723830+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:24:12.924741+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:27:34.425408+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:28:39.649561+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:29:42.927655+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:33:01.283903+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:34:06.553798+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:35:12.930257+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:38:29.551294+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:39:35.976560+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:40:42.937224+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:43:56.895381+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:45:02.573046+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:46:13.200247+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:49:25.295236+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:50:32.508719+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:51:43.202828+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T13:54:56.384691+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T13:56:01.788939+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T13:57:13.266943+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:00:24.434356+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:01:30.168468+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:02:43.377409+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:05:53.643553+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:06:58.908765+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:08:13.389026+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:11:19.669642+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:12:27.798878+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:13:43.491503+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:16:48.555624+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:17:54.014404+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:19:13.637781+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:22:19.461910+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:23:26.177433+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:24:43.640236+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:27:50.937257+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:28:56.580614+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:30:13.646716+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:33:19.978470+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:34:25.340230+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:35:43.755180+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:38:49.276834+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:39:54.590814+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:41:13.757665+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:44:17.210482+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:45:22.491339+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:46:43.770144+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:49:45.536950+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:50:50.791981+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T14:52:13.829624+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:55:11.663214+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T14:56:13.924595+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T14:57:13.924860+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:00:43.055695+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:01:43.926904+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:02:43.927358+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:06:11.064361+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:07:13.929373+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:08:13.929820+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:11:40.175885+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:12:43.931833+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:13:43.932284+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:17:06.960280+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:18:12.771597+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:19:14.216085+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:22:34.912855+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:23:42.993987+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:24:44.219254+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:28:05.666804+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:29:10.986804+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:30:14.229395+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:33:34.638818+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:34:40.492560+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:35:44.493225+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:39:03.114278+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:40:08.487514+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:41:14.498914+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:44:32.909855+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:45:38.164745+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:46:44.501213+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:50:01.533643+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:51:09.089775+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:52:14.503862+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T15:55:33.008775+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T15:56:38.395161+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T15:57:44.881561+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:01:01.985020+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:02:07.298512+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:03:14.887762+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:06:28.372549+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:07:33.797959+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:08:44.890091+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:11:57.979831+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:13:03.251930+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:14:15.367582+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:17:27.177386+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:18:33.744509+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:19:45.371558+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:23:01.102228+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:24:06.347570+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:25:15.526793+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:28:28.183682+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:29:34.939063+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:30:45.529085+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:33:57.814542+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:35:03.206281+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:36:15.532567+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:39:24.154492+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:40:30.782615+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:41:45.720040+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:44:52.476712+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:45:57.856237+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:47:15.723566+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:50:22.468564+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:51:28.750394+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:52:45.859068+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T16:55:56.924894+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T16:57:02.747440+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T16:58:15.862622+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:01:25.808376+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:02:31.079363+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:03:45.951323+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:06:54.147336+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:07:59.594766+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:09:15.963216+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:12:21.572568+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:13:26.842788+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:14:45.981660+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:17:47.785014+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:18:53.209768+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:20:16.458611+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:23:17.348859+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:24:22.702306+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:25:46.606585+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:28:44.390148+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:29:46.608512+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:30:46.609424+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:34:13.986072+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:35:16.783482+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:36:16.783945+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:39:42.882889+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:40:46.786034+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:41:46.825921+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:45:10.353127+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:46:15.929066+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:47:16.900600+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:50:38.189140+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:51:43.415001+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:52:47.265025+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T17:56:08.928312+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T17:57:14.201340+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T17:58:17.442850+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:01:37.276220+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:02:42.676721+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:03:47.446185+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:07:04.620505+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:08:09.906353+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:09:17.480966+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:12:33.430280+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:13:40.056386+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:14:47.484647+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:18:01.100616+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:19:06.364235+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:20:17.890547+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:23:30.590065+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:24:36.600706+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:25:47.899535+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:28:59.839935+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:30:05.144184+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:31:17.910732+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:34:26.858237+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:35:32.293281+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:36:48.089447+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:39:57.486619+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:41:02.781512+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:42:18.101389+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:45:24.077836+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:46:31.389353+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:47:48.110869+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:51:00.094472+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:52:07.002911+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:53:18.195285+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T18:56:27.823896+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T18:57:33.469133+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T18:58:48.210485+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:01:55.455842+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:03:00.738753+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:04:18.213146+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:07:23.822415+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:08:29.199907+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:09:48.216063+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:12:51.098363+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:13:56.505747+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:15:18.219209+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:18:22.370270+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:19:28.898538+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:20:48.378983+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:23:51.375003+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:24:56.895688+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:26:18.443814+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:29:19.339692+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:30:24.910616+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:31:48.596693+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:34:46.817696+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:35:48.600307+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:36:48.601310+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:40:14.796812+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:41:18.603643+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:42:18.670905+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:45:42.650763+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+2025-12-13T19:46:48.122686+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 8 times
+2025-12-13T19:47:48.826619+00:00 CMC NOCSN_platform_ohms-3-CMC last message repeated 7 times
+2025-12-13T19:51:09.260927+00:00 CMC NOCSN_platform_ohms-3-CMC  0:dm_get_fan_tach:dm_get_fan_init_status error 0
+--More--
+fex-1# show platform software cmcctrl obfl logs
+2025-05-16T08:06:09.542327+00:00 CMC NOCSN_cmc_manager-6-CMC  OBFL:0:obfl_log_sels:SEL:   45 | 05/16/2025 | 08:06:06 | Platform Alert PM_REDUNDANCY | Fully Redundant#012
+2025-05-16T08:06:09.543021+00:00 CMC NOCSN_cmc_manager-6-CMC  OBFL:0:obfl_log_sels:SEL:   46 | 05/16/2025 | 08:06:06 | Platform Alert PM_REDUNDANCY | Redundancy Lost#012
+2025-05-16T09:19:13.933744+00:00 CMC NOCSN_cmc_manager-5-CMC  OBFL:0:set_bmc_info:Set chassis info success, BMC idx: 2, chassis_id: 1, fabric_id: 1#012
+2025-05-16T17:32:15.458872+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,2,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[29,30,32,36],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-17T05:32:15.854572+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,3,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[28,29,31,35],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-17T17:32:30.554533+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,4,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[29,29,32,36],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-18T05:32:30.603432+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,5,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[29,30,32,36],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-18T17:32:30.708833+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,6,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[30,31,33,37],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-19T05:32:30.866340+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,7,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[28,29,31,35],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-19T11:51:26.848694+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_active_image:Active image read: 1#012
+2025-05-19T11:51:26.848872+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_running_image:Running image: 1#012
+2025-05-19T11:51:26.896348+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_active_image:Active image read: 1#012
+2025-05-19T11:51:26.896487+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_running_image:Running image: 1#012
+2025-05-19T11:55:24.886628+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_active_image:Active image read: 1#012
+2025-05-19T11:55:24.886985+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_running_image:Running image: 1#012
+2025-05-19T11:55:24.939618+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_active_image:Active image read: 1#012
+2025-05-19T11:55:24.939759+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_running_image:Running image: 1#012
+2025-05-19T11:56:01.166587+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_active_image:Active image read: 1#012
+2025-05-19T11:56:01.166977+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_running_image:Running image: 1#012
+2025-05-19T11:56:01.207947+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_active_image:Active image read: 1#012
+2025-05-19T11:56:01.208101+00:00 CMC NOCSN_-3-CMC  OBFL:0:mc_get_running_image:Running image: 1#012
+2025-05-19T17:32:45.432887+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,8,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[30,30,32,36],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-20T05:32:45.668849+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,9,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[28,29,31,35],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-20T17:33:00.412053+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,10,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[31,31,34,38],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-21T05:33:15.492908+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,11,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[29,30,33,37],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-21T17:33:15.962997+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,12,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[30,30,33,37],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-22T05:33:30.535583+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,13,NWG200800CY,FLM2004E8RV,1,FLM2004E8RV,[30,30,33,37],Fan[,,,,,,,],Blades[,,,,,,,],]
+2025-05-22T17:33:30.771622+00:00 CMC NOCSN_thermal-5-CMC  OBFL:0:thermal_report_maxima:Thermal Maxima:ThermalMaxima[720,14,N--More--
+fex-1# show platform software cmcctrl cmc manager
+2025-05-15T17:28:15.918900+00:00 CMC NOCSN_cmc_manager-6-CMC  0:cmclog_setlevel_module:CMC Log level change from 6 to 6 (module=cmcmanager)
+2025-05-15T17:28:15.921040+00:00 CMC NOCSN_cmc_manager-3-CMC  0:get_daemon_pid:Unable to read pid file for process: /var/run/cmc_manager.pid
+2025-05-15T17:28:15.923661+00:00 CMC NOCSN_cmc_manager-6-CMC  0:dm_setup_comm:Setting up communication for client; 1
+2025-05-15T17:28:15.924761+00:00 CMC NOCSN_cmc_manager-6-CMC  248:dm_setup_comm:Successfully connected to server
+2025-05-15T17:28:31.190616+00:00 CMC NOCSN_cmc_manager-6-CMC  0:dmclient_init:Successfully initialized: cmcmanager
+2025-05-15T17:28:31.193421+00:00 CMC NOCSN_cmc_manager-3-CMC  0:config_init:chassis_fru obtained, length: 1024#012
+2025-05-15T17:28:31.200809+00:00 CMC NOCSN_cmc_manager-6-CMC  0:config_init:Saved mgmt mode not UCSI: no vlan_ids restored
+2025-05-15T17:28:31.201545+00:00 CMC NOCSN_cmc_manager-6-CMC  755:config_init:Finished restoring VLANS; touch '/var/.vlans_restored'
+2025-05-15T17:28:31.337808+00:00 CMC NOCSN_cmc_manager-6-CMC  764:config_init:Generating core transfer settings file
+2025-05-15T17:28:31.341771+00:00 CMC NOCSN_cmc_manager-3-CMC  556:generate_core_transfer_settings_file:generate_core_transfer_settings_file: failed to get settings file
+2025-05-15T17:28:31.342472+00:00 CMC NOCSN_cmc_manager-6-CMC  0:main:Sleeping 20 sec. Waiting for system to stabilize
+2025-05-15T17:28:55.988082+00:00 CMC NOCSN_cmc_manager-6-CMC  0:dm_register_event_signal:Successfully registered event handler on client
+2025-05-15T17:28:55.990498+00:00 CMC NOCSN_cmc_manager-6-CMC  0:dm_register_event_signal:Successfully registered event handler on client
+2025-05-15T17:28:55.992212+00:00 CMC NOCSN_cmc_manager-6-CMC  0:main:Starting cmc_manager ipmi loop
+2025-05-15T17:28:55.993061+00:00 CMC NOCSN_cmc_manager-6-CMC  1115:get_bmc_fw_version:Blade 2, link up detected
+2025-05-15T17:28:57.782670+00:00 CMC NOCSN_cmc_manager-5-CMC  0:open_mc_session:Connected to the BMC in slot 2#012
+2025-05-15T17:28:59.029786+00:00 CMC NOCSN_cmc_manager-6-CMC  1020:parse_bmc_fw_version:BMC Slot: 2, Main fw ver: 5.2, Base fw ver: 0
+2025-05-15T17:28:59.030474+00:00 CMC NOCSN_cmc_manager-6-CMC  1115:get_bmc_fw_version:Blade 4, link up detected
+2025-05-15T17:29:00.029380+00:00 CMC NOCSN_cmc_manager-5-CMC  0:open_mc_session:Connected to the BMC in slot 4#012
+2025-05-15T17:29:01.155528+00:00 CMC NOCSN_cmc_manager-6-CMC  1020:parse_bmc_fw_version:BMC Slot: 4, Main fw ver: 5.2, Base fw ver: 0
+2025-05-15T17:29:01.156157+00:00 CMC NOCSN_cmc_manager-6-CMC  1115:get_bmc_fw_version:Blade 7, link up detected
+2025-05-15T17:29:02.155369+00:00 CMC NOCSN_cmc_manager-5-CMC  0:open_mc_session:Connected to the BMC in slot 7#012
+2025-05-15T17:29:03.871389+00:00 CMC NOCSN_cmc_manager-6-CMC  1020:parse_bmc_fw_version:BMC Slot: 7, Main fw ver: 4.2, Base --More--
+fex-1# show platform software cmcctrl po
+post    power
+fex-1# show platform software cmcctrl power redundancy
+==============================
+Last update TS                 : 21087577
+Stale TS                 : 21087637
+Cluster master                 : no
+Policy                        : N
+State                        : ok
+Total power available        : 5000
+Total power usage        : 551
+Power budget requested        : 5000
+PSU input line                 : High
+Power save mode         : Disabled (All PSUs active)
+-----------
+Grid                        : 0
+        Active PS        : 0 2
+        Spare PS        :
+        Unavailable PS        : 1 3
+-----------
+==============================
+fex-1# show platform software cmcctrl power status
+Chassis:
+        Status:                                Unknown
+        Allocated power budget:         0
+        Current power consumption:         0
+        Average power consumption:         0
+        Minimum power consumption:         0
+        Maximum power consumption:         0
+Blade 0:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 1:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 2:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 3:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 4:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 5:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 6:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+        Actual power budget(with out dynamic rebalancing):  0
+Blade 7:
+        Status:                                Unknown
+        Current power consumption:          0
+        Average power consumption:          0
+        Minimum power consumption:          0
+        Maximum power consumption:          0
+        Peak power budget:          0
+--More--
+fex-1# show platform software cmcctrl dm
+dmclient   dmserver
+fex-1# show platform software cmcctrl dmclient psreadings
+Total Input Power consumption: 0
+Total Output Power consumption: 0
+Power supply: 0
+        Voltage (IN)                : N/A
+        Voltage (12V)                : N/A
+        Voltage (3V)                : N/A
+        Current (IN)                : N/A
+        Current (12V)                : N/A
+        Current (3V)                : N/A
+        Peak Current (IN)        : N/A
+        Peak Current (12V)        : N/A
+        Peak Current (3V)        : N/A
+        Temperature 0                : N/A
+        Fan tach0                : N/A
+        Fan tach1                : N/A
+        Fan tach2                : N/A
+        Fan tach3                : N/A
+        ShutDown Events         : 0x0
+        Warning Input Events         : 0x0
+        Warning Output Events         : 0x0
+        Warning Env Events         : 0x0
+        Status Register                : N/A
+        Input source                : First
+        Max Power                : 2500W
+Power supply: 1
+        Voltage (IN)                : N/A
+        Voltage (12V)                : N/A
+        Voltage (3V)                : N/A
+--More--
+fex-1# show platform software cmcctrl dmclient thresholds
+IOM Temp Inlet1: Ok
+IOM Temp Inlet2: Ok
+Redwood Temp A: Ok
+Redwood Temp B: Ok
+fex-1#

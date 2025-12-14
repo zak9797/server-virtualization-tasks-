@@ -1,0 +1,7 @@
+https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/ucs-c-series-rack-servers/214478-ucs-c-series-m5-server-components-relati.html
+
+https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/C220M5/install/C220M5/C220M5_chapter_010.html
+
+
+M5 fans stay quiet when the system is cool, ramp up smoothly with temperature or load, and go to full speed only when a warning/critical threshold is reached or a sensor/fan fault occurs.
+

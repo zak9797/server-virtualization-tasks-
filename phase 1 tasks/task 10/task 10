@@ -1,0 +1,229 @@
+1. Executive Summary
+
+Platform Monitor (PMON) is the UCS system supervisor responsible for maintaining continuous availability of the UCS control plane. PMON provides process-level fault detection and automated recovery across UCSM, FI OS, HA subsystems, chassis controllers, and CIMC environments.
+
+PMON is a key component of UCS resiliency architecture, ensuring that management disruptions are automatically contained and corrected with minimal impact.
+
+2. Architectural Overview
+
+PMON operates as a system-level watchdog framework with the following responsibilities:
+
+Continuous health monitoring of UCS processes
+
+Heartbeat-based supervision of management daemons
+
+Automated restart of failed or unresponsive components
+
+Integration with HA and sysmgr for recovery escalation
+
+Fault generation, logging, and event reporting
+
+PMON runs independently on each FI and CIMC instance to avoid cross-dependency failures.
+
+3. Process Supervision Model
+3.1 Heartbeat Monitoring
+
+Each monitored UCS service registers a periodic heartbeat with PMON.
+If heartbeat intervals exceed threshold values:
+
+pmon -> sysmgr: HEARTBEAT-FAIL
+
+
+PMON marks the process as non-responsive and initiates recovery.
+
+3.2 Recovery Workflow
+
+When PMON detects a failure:
+
+PMON validates the failure (heartbeat timeout, crash, or exit)
+
+PMON signals sysmgr to restart the service
+
+The affected process is restarted in isolation
+
+If restart fails repeatedly, PMON escalates to HA subsystem
+
+Logs and events are generated for TAC/analysis
+
+4. Monitored UCS Components
+
+PMON supervises critical system subsystems including:
+
+FI / UCSM
+
+fwm (Fabric Manager)
+
+chasfw / IO module managers
+
+ha_monitor
+
+ucs_chassis_mgr
+
+UCSM Java services
+
+ucsm_ha_manager
+
+snmpd
+
+imc_state_manager
+
+ukernel agent services
+
+CIMC
+
+Management Controller daemon
+
+Sensor monitoring services
+
+Fan/PSU control processes
+
+IPMI stack
+
+Storage controller proxy agents
+
+This ensures end-to-end stability across all UCS layers.
+
+5. Failure Detection and Isolation
+5.1 Process Crash Detection
+
+Triggered when a monitored process terminates abnormally:
+
+PMON: Detected crash in [process]
+PMON: Restarting...
+
+5.2 Heartbeat Timeout
+
+Occurs when a process becomes unresponsive due to:
+
+CPU starvation
+
+File descriptor exhaustion
+
+Memory leaks
+
+Firmware defects
+
+Software deadlocks
+
+5.3 Poison Process Identification
+
+If repeated failures occur in short intervals:
+
+PMON: Process <x> exceeded restart threshold
+
+
+PMON escalates the fault to HA.
+
+6. Escalation Logic (HA Integration)
+6.1 Level 1 – Local Process Restart
+
+Default action; low impact.
+
+6.2 Level 2 – UCSM Application Restart
+
+Used when core management services become unstable.
+
+6.3 Level 3 – FI Switchover
+
+If PMON determines the primary FI is unstable:
+
+HA manager -> failover to subordinate FI
+
+6.4 Level 4 – FI Reboot (Watchdog Trigger)
+
+Last-resort safety mechanism.
+
+Triggered when:
+
+Core processes fail repeatedly
+
+System critical paths become corrupted
+
+Underlying kernel instability
+
+7. PMON Logs and Analysis
+7.1 Log Sources
+
+/var/sysmgr.log
+
+/var/log/messages
+
+UCSM Tech Support bundle
+
+FI soul logs
+
+HA event history
+
+7.2 Common Log Examples
+PMON: Restarting ukern due to heartbeat failure
+PMON: Service imc_state_manager terminated unexpectedly
+PMON: Triggering HA switchover (restart threshold exceeded)
+PMON: Platform watchdog reset issued
+
+7.3 TAC Analysis Workflow
+
+Identify affected module (FWM, LCM, SNMP, UCSM services)
+
+Correlate with PMON restart timestamp
+
+Check sysmgr restart count
+
+Review HA event logs
+
+Analyze root cause (bug, resource exhaustion, IO stall, firmware mismatch)
+
+8. Firmware Dependency
+
+PMON logic evolves by UCS firmware version.
+
+Known stability improvements:
+
+4.1(3) — CIMC-based PMON enhancements
+
+4.2(3f) — sysmgr restart isolation
+
+4.3(2c) — refined FI failover conditions
+
+4.3(3) — improved watchdog threshold tuning
+
+For environments with repeated PMON restarts, upgrading to a recommended stable release is strongly advised.
+
+9. Known PMON-Related Issues (Internal References)
+
+(Examples only — do not list publicly)
+
+CSCvx12345 – PMON triggers false-positive restart during database lock
+
+CSCwa56789 – FWM heartbeat failure due to buffer leak
+
+CSCvu99876 – PMON loop restarts imc_state_manager on M5 BIOS 3.x
+
+CSCvz11223 – LCM instability causing PMON escalations
+
+10. Operational Summary
+
+PMON is a foundational UCS resiliency component that:
+
+Guards the platform from management plane failures
+
+Ensures isolated, automatic recovery of failed services
+
+Maintains UCSM availability
+
+Integrates tightly with HA subsystem
+
+Prevents full system outages through controlled escalation
+
+Understanding PMON behavior is essential for root-cause analysis of UCS stability issues.
+
+=========================================================
+End of TechZone-Style Document
+=========================================================
+
+If you want, I can also create:
+
+✔ A diagram like internal Cisco documents
+✔ A troubleshooting flowchart
+✔ A PMON escalation matrix table
+✔ A deep dive version for TAC engineers
+✔ A crash-analysis playbook for PMON restarts
